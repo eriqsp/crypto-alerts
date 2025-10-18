@@ -1,0 +1,95 @@
+{
+  "name": "crypto-alerts",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -528,
+        0
+      ],
+      "id": "fcc1b347-936f-4a42-a9b7-be26d6d5e034",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "command": "python3 /home/node/.n8n/scripts/alerts.py"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        0
+      ],
+      "id": "56e80236-ebb0-4d08-8f46-79e11ad9cd19",
+      "name": "Execute Command"
+    },
+    {
+      "parameters": {
+        "chatId": "CHAT_ID_HERE",
+        "text": "={{ $json.stdout }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        0
+      ],
+      "id": "4a54e250-033c-44be-bf8b-e387f7b8f1d3",
+      "name": "Send a text message",
+      "webhookId": "WEBHOOK_ID_HERE",
+      "credentials": {
+        "telegramApi": {
+          "id": "hDwoRS65LgdlvSTT",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Execute Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Command": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "329f025e-1f67-4a1c-8150-41436ab05550",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b6c162c9e2f9720cc3222933ef38df15dbc49b95c9072f39e517ecf98e05aa7b"
+  },
+  "id": "iGcHEDFmNPZ3PY1T",
+  "tags": []
+}
