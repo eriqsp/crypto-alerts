@@ -6,7 +6,8 @@
         "rule": {
           "interval": [
             {
-              "triggerAtHour": 9
+              "field": "hours",
+              "hoursInterval": 3
             }
           ]
         }
@@ -14,7 +15,7 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
-        -528,
+        -768,
         0
       ],
       "id": "fcc1b347-936f-4a42-a9b7-be26d6d5e034",
@@ -27,11 +28,12 @@
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [
-        -176,
+        -464,
         0
       ],
       "id": "56e80236-ebb0-4d08-8f46-79e11ad9cd19",
-      "name": "Execute Command"
+      "name": "Execute Command",
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -42,8 +44,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        96,
-        0
+        80,
+        -144
       ],
       "id": "4a54e250-033c-44be-bf8b-e387f7b8f1d3",
       "name": "Send a text message",
@@ -54,6 +56,62 @@
           "name": "Telegram account"
         }
       }
+    },
+    {
+      "parameters": {
+        "chatId": "CHAT_ID_HERE",
+        "text": "ERRO: não conseguiu executar workflow",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        80,
+        128
+      ],
+      "id": "6a07ade5-b92b-4860-b047-f175bea3b85a",
+      "name": "Send a text message1",
+      "webhookId": "WEBHOOK_ID_HERE",
+      "credentials": {
+        "telegramApi": {
+          "id": "hDwoRS65LgdlvSTT",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "70b1393e-d945-483e-8987-3446d852396e",
+              "leftValue": "={{$json[\"stdout\"]}}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -256,
+        -96
+      ],
+      "id": "171dfbc6-6a70-4e1d-9ce6-9d9e499cc70c",
+      "name": "If"
     }
   ],
   "pinData": {},
@@ -73,6 +131,24 @@
       "main": [
         [
           {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
             "node": "Send a text message",
             "type": "main",
             "index": 0
@@ -85,7 +161,7 @@
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "329f025e-1f67-4a1c-8150-41436ab05550",
+  "versionId": "03d8ce04-7541-4812-9cfa-30c4b4047d5b",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "b6c162c9e2f9720cc3222933ef38df15dbc49b95c9072f39e517ecf98e05aa7b"
